@@ -1,0 +1,17 @@
+rules:
+  - id: java-hardcoded-credential
+    languages:
+      - java
+    severity: ERROR
+    message: "Credencial ou segredo definido diretamente no codigo."
+    metadata:
+      category: security
+      impact: CRITICAL
+    patterns:
+      - pattern: $TYPE $NAME = "$VALUE";
+      - metavariable-regex:
+          metavariable: $NAME
+          regex: (?i).*(password|senha|secret|token|api.?key).*
+      - metavariable-regex:
+          metavariable: $VALUE
+          regex: .{4,}
